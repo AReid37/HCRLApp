@@ -16,7 +16,7 @@ namespace HCResourceLibraryApp
         static readonly string developmentVersion = "[v1.3.4g]";
         static readonly string lastPublishedVersion = "[v1.3.4g]";
         /// <summary>If <c>true</c>, the application launches for debugging/development. Otherwise, the application launches for the published version.</summary>
-        public static readonly bool isDebugVersionQ = true;
+        public static readonly bool isDebugVersionQ = false;
         static readonly bool verifyFormatUsageBase = false;
 
         #region fields / props
