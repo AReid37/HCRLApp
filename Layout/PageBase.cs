@@ -103,9 +103,10 @@ namespace HCResourceLibraryApp.Layout
             {
                 // window dimensions customization
                 /// tbd...
+                _preferencesRef.CheckAppliedWindowDims();
                 _preferencesRef.GetScreenDimensions(out int tHeight, out int tWidth);
-                Console.SetWindowSize(tWidth, tHeight);
                 Console.SetBufferSize(tWidth, PageSizeLimit);
+                Console.SetWindowSize(tWidth, Math.Min(tHeight, PageSizeLimit));
 
                 // minimal customization
                 ClearMinimalCustomization(MinimalMethod.All);

@@ -14,6 +14,7 @@ namespace HCResourceLibraryApp.DataHandling
         Color _normal, _highlight, _accent, _correction, _incorrection, _warning, _heading1, _heading2, _input;
         DimHeight _dimHeightScale;
         DimWidth _dimWidthScale;
+        bool useActualWindowDimsQ;
 
 
         // PROPS
@@ -429,11 +430,28 @@ namespace HCResourceLibraryApp.DataHandling
             int maxHeight = Console.LargestWindowHeight;
             int maxWidth = Console.LargestWindowWidth;
 
-            const int rfw = 4, rfh = 2; // rounding factor
-            float heightScale = HeightScale.GetScaleFactorH(), widthScale = WidthScale.GetScaleFactorW();
-            trueHeight = ((int)(maxHeight * heightScale / rfh)) * rfh; // always a (smaller) multiple of rounding factor
-            trueWidth = ((int)(maxWidth * widthScale / rfw)) * rfw; // always a (smaller) multiple of rounding factor
+            if (!useActualWindowDimsQ)
+            {
+                const int rfw = 4, rfh = 2; // rounding factor
+                float heightScale = HeightScale.GetScaleFactorH(), widthScale = WidthScale.GetScaleFactorW();
+                trueHeight = ((int)(maxHeight * heightScale / rfh)) * rfh; // always a (smaller) multiple of rounding factor
+                trueWidth = ((int)(maxWidth * widthScale / rfw)) * rfw; // always a (smaller) multiple of rounding factor
+            }
+            else
+            {
+                trueWidth = Console.WindowWidth;
+                trueHeight = Console.WindowHeight;
+            }
         }
+        /// <returns>A boolean relaying if the preferences window dimensions were applied.</returns>
+        public bool CheckAppliedWindowDims()
+        {
+            GetScreenDimensions(out int intendedWidth, out int intendedHeight);
+            useActualWindowDimsQ = intendedWidth != Console.WindowWidth || intendedHeight != Console.WindowHeight;
+
+            return !useActualWindowDimsQ;
+        }
+
         public static void GetScreenDimensions(out int trueHeight, out int trueWidth, DimHeight height, DimWidth width)
         {
             int maxHeight = Console.LargestWindowHeight;
